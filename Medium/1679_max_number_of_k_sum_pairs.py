@@ -1,24 +1,21 @@
 # https://leetcode.com/problems/max-number-of-k-sum-pairs
 
+from collections import defaultdict
+
+# Optimize using sorting and dropping the hash map
+
 class Solution:
     def maxOperations(self, nums: List[int], k: int) -> int:
-        i = ops = 0
+        counts = defaultdict(int)
+        ops = 0
 
-        while i < len(nums) - 1:
-            j = i + 1
+        for num in nums:
+            difference = k - num
 
-            if nums[i] > 0 and nums[i] < k:
-
-                while j < len(nums):
-
-                    if nums[j] > 0 and nums[j] < k:
-
-                        if nums[i] + nums[j] == k:
-                            nums[i] = nums[j] = 0
-                            ops += 1
-                            continue
-
-                    j += 1
-            i += 1
+            if counts[difference] > 0:
+                counts[difference] -= 1
+                ops += 1
+            else:
+                counts[num] += 1
 
         return ops
