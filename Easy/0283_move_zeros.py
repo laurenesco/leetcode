@@ -6,13 +6,9 @@ class Solution:
         Do not return anything, modify nums in-place instead.
         """
 
-        ptr = zeroes = 0
+        nxt = zero = 0
 
-        while ptr < len(nums):
-            if nums[ptr] == 0:
-                zeroes += 1
-            else:
-                nums[ptr-zeroes] = nums[ptr]
-            ptr += 1
-
-        nums[len(nums) - zeroes:] = [0] * zeroes
+        for nxt in range(len(nums)):
+            if nums[nxt] != 0:
+                nums[nxt], nums[zero] = nums[zero], nums[nxt]
+                zero += 1
